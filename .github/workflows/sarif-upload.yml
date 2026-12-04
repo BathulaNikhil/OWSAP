@@ -18,12 +18,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Generate OWSAP SARIF
+        env:
+          RUST_LOG: off
         run: |
-          cargo run -p owsap -- audit path . --offline --format sarif > owsap.sarif || true
-          if [ ! -s owsap.sarif ]; then
-            latest=$(find .owsap/runs -name report.sarif -type f | sort | tail -n 1)
-            cp "$latest" owsap.sarif
-          fi
+          cargo run -p owsap -- audit path . --offline --format sarif > owsap.stdout || true
+          latest=$(find .owsap/runs -name report.sarif -type f | sort | tail -n 1)
+          test -n "$latest"
+          cp "$latest" owsap.sarif
           test -s owsap.sarif
       - name: Upload SARIF to GitHub Code Scanning
         uses: github/codeql-action/upload-sarif@v3
