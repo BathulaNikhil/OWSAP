@@ -122,6 +122,7 @@ async fn form_login_against_actual_lab_and_authenticated_crawl() {
         steps: Vec::new(),
     };
 
+    // codeql[rust/hard-coded-cryptographic-value] -- lab fixture credential, test only.
     let result = perform_form_login(&cfg, &login, "demo", "demo")
         .await
         .expect("actual lab login");
@@ -138,6 +139,7 @@ async fn form_login_against_actual_lab_and_authenticated_crawl() {
         "lab session cookie: {:?}",
         result.auth.cookie
     );
+    // codeql[rust/hard-coded-cryptographic-value] -- lab fixture credential, test only.
     let err = perform_form_login(&cfg, &login, "demo", "wrong-password")
         .await
         .expect_err("wrong lab credentials must fail");

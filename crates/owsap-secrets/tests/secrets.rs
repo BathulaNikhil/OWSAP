@@ -50,6 +50,7 @@ fn findings_never_contain_secret_bytes() {
     ] {
         assert!(
             !json.contains(secret),
+            // codeql[rust/cleartext-logging] -- synthetic fixture value, test-only failure message.
             "secret bytes leaked into report: {secret}"
         );
     }

@@ -5,6 +5,7 @@ use owsap_test_support::MockServer;
 
 #[tokio::test]
 async fn form_login_then_authenticated_crawl() {
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let server = MockServer::spawn_form_login("worker", "s3cret-pw").await;
     let base = server.base_url();
     let cfg = ClientConfig {
@@ -14,6 +15,7 @@ async fn form_login_then_authenticated_crawl() {
     let login = FormLoginConfig::new(format!("{base}/login"));
 
     // Happy path: login succeeds, session cookie captured, redirect seed known.
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let result = perform_form_login(&cfg, &login, "worker", "s3cret-pw")
         .await
         .expect("login");
@@ -36,6 +38,7 @@ async fn form_login_then_authenticated_crawl() {
         !format!("{result:?}").contains("s3cret-pw"),
         "login result must not contain the password"
     );
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let err = perform_form_login(&cfg, &login, "worker", "wrong")
         .await
         .expect_err("bad password must fail");

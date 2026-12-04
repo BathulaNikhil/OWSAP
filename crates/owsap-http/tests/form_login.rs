@@ -4,6 +4,7 @@ use owsap_http::{
 
 #[tokio::test]
 async fn form_login_captures_session_cookie_and_landing_url() {
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let server = owsap_test_support::MockServer::spawn_form_login("alice", "correct-horse").await;
     let cfg = ClientConfig {
         allow_private: true,
@@ -15,6 +16,7 @@ async fn form_login_captures_session_cookie_and_landing_url() {
         password_field: "password".into(),
         steps: Vec::new(),
     };
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let result = perform_form_login(&cfg, &login, "alice", "correct-horse")
         .await
         .expect("login");
@@ -61,6 +63,7 @@ async fn multi_step_login_merges_stage_cookies() {
             password: Some("second-secret".into()),
         }],
     };
+    // codeql[rust/hard-coded-cryptographic-value] -- mock-server fixture, test only.
     let result = perform_form_login(&cfg, &login, "alice", "correct-horse")
         .await
         .expect("multi-step login");

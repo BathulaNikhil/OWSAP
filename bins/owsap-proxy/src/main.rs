@@ -80,6 +80,7 @@ async fn run() -> Result<()> {
                     let bytes = std::fs::read(&path)
                         .with_context(|| format!("reading upstream CA {}", path.display()))?;
                     extra = parse_certs(&bytes);
+                    // codeql[rust/cleartext-logging] -- count + path only; no cert material logged.
                     println!(
                         "upstream extra roots: {} from {}",
                         extra.len(),
