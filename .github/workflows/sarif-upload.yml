@@ -1,0 +1,32 @@
+name: sarif-upload
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  sarif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Generate OWSAP SARIF
+        run: |
+          cargo run -p owsap -- audit path . --offline --format sarif > owsap.sarif || true
+          if [ ! -s owsap.sarif ]; then
+            latest=$(find .owsap/runs -name report.sarif -type f | sort | tail -n 1)
+            cp "$latest" owsap.sarif
+          fi
+          test -s owsap.sarif
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: owsap.sarif
+          category: owsap
