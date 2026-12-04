@@ -1,0 +1,14 @@
+[package]
+name = "owsap-report"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "JSON and Markdown report writers for OWSAP runs"
+
+[dependencies]
+owsap-core = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+owsap-vulns = { workspace = true }
+tracing = { workspace = true }

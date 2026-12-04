@@ -1,0 +1,17 @@
+[package]
+name = "owsap-test-support"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Mock HTTP origin helpers for OWSAP integration tests"
+
+[dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+tokio-tungstenite = { workspace = true }
+h2 = { workspace = true }
+http = { workspace = true }
+bytes = { workspace = true }
+prost = { workspace = true }
+futures = { workspace = true }

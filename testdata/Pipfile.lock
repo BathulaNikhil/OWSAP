@@ -1,0 +1,10 @@
+{
+  "_meta": {"hash": {"sha256": "test"}},
+  "default": {
+    "requests": {"version": "==2.31.0"},
+    "urllib3": {"version": "==2.1.0"}
+  },
+  "develop": {
+    "pytest": {"version": "==7.4.0"}
+  }
+}

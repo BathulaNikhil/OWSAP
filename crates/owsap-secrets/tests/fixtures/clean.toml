@@ -1,0 +1,7 @@
+# Benign config for owsap-secrets tests: placeholders and ordinary
+# words must NOT be flagged.
+password = "changeme"
+api_key = "your_api_key_here"
+region = "us-east-1"
+display_name = "Example Service"
+timeout_seconds = 30

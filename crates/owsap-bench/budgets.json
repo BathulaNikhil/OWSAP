@@ -1,0 +1,25 @@
+{
+  "benches_ns": {
+    "catalog_load_validate": 30000000,
+    "check_runner_passive_l1_loopback": 150000000,
+    "spider_extract_links_500": 40000000,
+    "audit_parse_cargo_lock": 30000000,
+    "audit_parse_npm_lock_2000": 40000000,
+    "audit_parse_requirements_2000": 12000000,
+    "audit_parse_go_sum_1000": 30000000,
+    "secrets_scan_2000_lines": 60000000,
+    "sast_scan_2000_lines": 10000000,
+    "report_markdown_200": 2000000,
+    "report_sarif_200": 9000000,
+    "vuln_ingest_200": 10000000
+  },
+  "storage_bytes": {
+    "report_json_100": 75000,
+    "report_md_100": 40000,
+    "report_sarif_100": 90000,
+    "vuln_store_100": 92000
+  },
+  "binary_bytes": { "owsap": 15000000 }
+}
+
+

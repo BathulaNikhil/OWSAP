@@ -1,0 +1,25 @@
+[package]
+name = "owsap-proxy-lib"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local HTTP forward proxy with flow recording"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+time = { workspace = true }
+bytes = { workspace = true }
+rcgen = { workspace = true }
+rustls = { workspace = true }
+tokio-rustls = { workspace = true }
+webpki-roots = { workspace = true }
+pem = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+owsap-scan-lib = { workspace = true }

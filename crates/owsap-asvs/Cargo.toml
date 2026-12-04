@@ -1,0 +1,12 @@
+[package]
+name = "owsap-asvs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ASVS/SAMM/MASVS catalogs and coverage scoring"
+
+[dependencies]
+owsap-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

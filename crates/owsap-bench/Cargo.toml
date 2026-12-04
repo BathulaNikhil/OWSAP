@@ -1,0 +1,38 @@
+[package]
+name = "owsap-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Criterion benchmarks and CI budget gate for OWSAP (not published)"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bench-gate"
+path = "src/bin/bench_gate.rs"
+
+[[bench]]
+name = "owsap"
+harness = false
+
+[dependencies]
+owsap-core = { workspace = true }
+owsap-report = { workspace = true }
+owsap-vulns = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+owsap-catalog = { workspace = true }
+owsap-checks = { workspace = true }
+owsap-http = { workspace = true }
+owsap-audit-lib = { workspace = true }
+owsap-secrets = { workspace = true }
+owsap-sast = { workspace = true }
+owsap-test-support = { workspace = true }
+tokio = { workspace = true }

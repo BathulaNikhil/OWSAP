@@ -1,0 +1,100 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -Dwarnings
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Catalog validate
+        run: cargo run -p owsap -- check validate
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --locked
+      - name: Deny
+        run: cargo deny check
+      - name: Release build
+        run: cargo build --workspace --release
+
+  bench:
+    # Criterion benchmarks (check runner, spider, audit parsers, scanners,
+    # reports) + storage/binary size budgets. Absolute ceilings in
+    # crates/owsap-bench/budgets.json; see that crate's docs for why.
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run benchmarks
+        run: cargo bench -p owsap-bench
+      - name: Build release facade (for binary-size budget)
+        run: cargo build -p owsap --release --locked
+      - name: Enforce budgets
+        run: cargo run -p owsap-bench --bin bench-gate -- --binary owsap=target/release/owsap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: criterion-report
+          path: target/criterion
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MkDocs
+        run: pip install "mkdocs>=1.6,<2"
+      - name: Build docs (strict)
+        run: mkdocs build --strict
+
+  lab-smoke:
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build lab + facade
+        run: cargo build -p owsap-lab -p owsap
+      - name: Smoke lab
+        run: |
+          ./target/debug/owsap-lab serve --port 3010 &
+          sleep 2
+          ./target/debug/owsap lab verify --port 3010
+
+  console-smoke:
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build console
+        run: cargo build -p owsap-console
+      - name: Smoke console (loopback APIs)
+        run: |
+          ./target/debug/owsap-console --port 7421 &
+          sleep 2
+          curl -sf http://127.0.0.1:7421/ > /dev/null
+          curl -sf http://127.0.0.1:7421/api/projects > /dev/null
+          curl -sf http://127.0.0.1:7421/api/runs > /dev/null

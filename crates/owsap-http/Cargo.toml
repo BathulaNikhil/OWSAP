@@ -1,0 +1,29 @@
+[package]
+name = "owsap-http"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Production HTTP client with SSRF controls for OWSAP"
+
+[dependencies]
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }
+tokio = { workspace = true }
+scraper = { workspace = true }
+tracing = { workspace = true }
+pem = { workspace = true }
+tokio-tungstenite = { workspace = true }
+h2 = { workspace = true }
+prost = { workspace = true }
+http = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+rustls = { workspace = true }
+tokio-rustls = { workspace = true }
+webpki-roots = { workspace = true }
+
+[dev-dependencies]
+owsap-test-support = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "owsap-openapi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OpenAPI/Swagger safe request template generation"
+
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+url = { workspace = true }

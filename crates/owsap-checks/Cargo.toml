@@ -1,0 +1,29 @@
+[package]
+name = "owsap-checks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Catalog-driven defensive security checks for OWSAP"
+
+[dependencies]
+owsap-core = { workspace = true }
+owsap-catalog = { workspace = true }
+owsap-http = { workspace = true }
+owsap-plugin = { workspace = true }
+serde_json = { workspace = true }
+regex = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+futures = { workspace = true }
+owsap-secrets = { workspace = true }
+
+[dev-dependencies]
+owsap-test-support = { workspace = true }
+owsap-catalog = { workspace = true }
+owsap-core = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+serde_json = { workspace = true }

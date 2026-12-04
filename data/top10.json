@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — Web Application Risks",
+  "aligned_with": "Category IDs follow the widely used OWASP Top 10:2025 naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2025,
+    "source": "https://owasp.org/Top10/en/",
+    "risks": [
+    {
+      "id": "A01",
+      "name": "Broken Access Control",
+      "summary": "Restrictions on what authenticated users can do are missing or enforceable only on the client.",
+      "builder_focus": "Deny by default; enforce authorization on every server-side object and function.",
+      "tester_focus": "Try horizontal/vertical privilege changes; access other users’ IDs and admin routes."
+    },
+    {
+      "id": "A02",
+      "name": "Security Misconfiguration",
+      "summary": "Incomplete hardening, default accounts, unnecessary features, or noisy error pages create easy footholds.",
+      "builder_focus": "Hardened baselines, remove unused features, separate environments, safe error handling.",
+      "tester_focus": "Check defaults, headers, cloud storage ACLs, admin consoles, and verbose errors."
+    },
+    {
+      "id": "A03",
+      "name": "Software Supply Chain Failures",
+      "summary": "Compromised or outdated dependencies, build systems, or distribution channels put untrusted code in production.",
+      "builder_focus": "Pin and scan dependencies; verify provenance; protect CI secrets and release signing.",
+      "tester_focus": "Review lockfiles, known CVEs, unusual transitive packages, and pipeline permissions."
+    },
+    {
+      "id": "A04",
+      "name": "Cryptographic Failures",
+      "summary": "Sensitive data is stored or transmitted without appropriate cryptographic protection.",
+      "builder_focus": "TLS everywhere for sensitive data; modern algorithms; secrets never in source or logs.",
+      "tester_focus": "Look for cleartext secrets, weak hashing, hardcoded keys, and mixed content."
+    },
+    {
+      "id": "A05",
+      "name": "Injection",
+      "summary": "Untrusted data is concatenated into interpreters (SQL, OS, LDAP, templates) without strict separation.",
+      "builder_focus": "Parameterized queries, safe APIs, allowlists, and output encoding where needed.",
+      "tester_focus": "Fuzz inputs that reach queries, shells, and templates; watch for error-based leaks."
+    },
+    {
+      "id": "A06",
+      "name": "Insecure Design",
+      "summary": "Missing or weak security controls at the design layer — even perfect code cannot fix a bad model.",
+      "builder_focus": "Threat model early; define abuse cases; build controls into workflows, not only endpoints.",
+      "tester_focus": "Challenge business logic, trust boundaries, and ‘happy path only’ assumptions."
+    },
+    {
+      "id": "A07",
+      "name": "Authentication Failures",
+      "summary": "Identity proofing, passwords, sessions, or MFA can be bypassed, guessed, or stolen.",
+      "builder_focus": "Strong session handling, MFA for sensitive actions, protect credential recovery flows.",
+      "tester_focus": "Test lockout, reset, session fixation/timeout, and MFA edge cases."
+    },
+    {
+      "id": "A08",
+      "name": "Software or Data Integrity Failures",
+      "summary": "Code or data is accepted without verifying integrity — unsigned updates, insecure deserialization, weak CI trust.",
+      "builder_focus": "Sign and verify artifacts; avoid unsafe deserialization; require review on critical paths.",
+      "tester_focus": "Check update channels, deserialization sinks, and who can change build outputs."
+    },
+    {
+      "id": "A09",
+      "name": "Security Logging and Alerting Failures",
+      "summary": "Attacks succeed quietly because important events are not logged, monitored, or alerted.",
+      "builder_focus": "Log authz failures, admin actions, and integrity events; alert on patterns; protect log integrity.",
+      "tester_focus": "Confirm critical actions leave useful logs and that alerts actually fire."
+    },
+    {
+      "id": "A10",
+      "name": "Mishandling of Exceptional Conditions",
+      "summary": "Errors, timeouts, and race conditions leave the system inconsistent or expose internals.",
+      "builder_focus": "Fail closed for security decisions; consistent error responses; atomic sensitive operations.",
+      "tester_focus": "Force timeouts, partial failures, and unexpected sequences; inspect error content."
+    }
+  ]
+}

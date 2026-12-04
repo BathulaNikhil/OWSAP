@@ -1,0 +1,24 @@
+[package]
+name = "owsap-vulns"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Vulnerability store (dedupe/trends), DefectDojo exports and webhooks for OWSAP"
+
+[dependencies]
+owsap-core = { workspace = true }
+owsap-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+time = { workspace = true }
+url = { workspace = true }
+thiserror = { workspace = true }
+reqwest = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+owsap-test-support = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }

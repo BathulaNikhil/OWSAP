@@ -1,0 +1,25 @@
+site_name: OWSAP
+site_description: OWASP-inspired application security platform in Rust
+docs_dir: docs
+site_dir: target/site
+strict: true
+
+nav:
+  - Home: index.md
+  - Developer guide:
+      - Overview: developer-guide/README.md
+      - Secure design: developer-guide/01-secure-design.md
+      - Input, output, trust: developer-guide/02-input-output-trust.md
+      - Identity and access: developer-guide/03-identity-access.md
+      - Configuration and secrets: developer-guide/04-configuration-secrets.md
+      - Dependencies and integrity: developer-guide/05-dependencies-integrity.md
+      - Logging and failures: developer-guide/06-logging-failures.md
+  - Testing framework: testing-framework/README.md
+  - Lab: lab/README.md
+  - Proxy and local CA: proxy-ca.md
+  - Vulnerability management: vuln-management.md
+  - SAST-lite: sast-lite.md
+  - Plugins: plugins.md
+  - Reference:
+      - Top 10 catalogs: reference/top10.md
+

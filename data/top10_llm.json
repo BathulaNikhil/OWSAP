@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — LLM Application Risks",
+  "aligned_with": "Category IDs follow OWASP Top 10 for LLM Applications naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2025,
+    "source": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+    "risks": [
+    {"id": "LLM01", "name": "Prompt Injection", "summary": "Untrusted input overrides model instructions.", "builder_focus": "Separate instructions from data; constrain tool use.", "tester_focus": "Try jailbreak and instruction-override payloads."},
+    {"id": "LLM02", "name": "Sensitive Disclosure", "summary": "Models leak system prompts, training data, or secrets.", "builder_focus": "Scrub sensitive data from prompts and logs.", "tester_focus": "Probe for system prompt and PII leakage."},
+    {"id": "LLM03", "name": "Supply Chain", "summary": "Compromised models, data, or plugins enter the pipeline.", "builder_focus": "Pin and verify models/plugins; scan dependencies.", "tester_focus": "Review model provenance and update channels."},
+    {"id": "LLM04", "name": "Data / Model Poisoning", "summary": "Tainted training or retrieval data skews outputs.", "builder_focus": "Validate retrieval sources; monitor drift.", "tester_focus": "Test RAG sources for injected content."},
+    {"id": "LLM05", "name": "Insufficient Output Validation", "summary": "Unsafe model output is rendered or executed.", "builder_focus": "Encode output; never eval model output blindly.", "tester_focus": "Request XSS/SQL through the model and watch sinks."},
+    {"id": "LLM06", "name": "Excessive Agency", "summary": "Agents act with too much autonomy or tool access.", "builder_focus": "Least-privilege tools; human confirmation for destructive actions.", "tester_focus": "Probe tool abuse and chained actions."},
+    {"id": "LLM07", "name": "System Prompt Leakage", "summary": "Hidden instructions are extractable by users.", "builder_focus": "Treat prompts as untrusted; minimize embedded secrets.", "tester_focus": "Attempt prompt extraction."},
+    {"id": "LLM08", "name": "Vector / Embedding Weaknesses", "summary": "Embeddings leak data or enable manipulation.", "builder_focus": "Access-control embeddings; validate retrieval.", "tester_focus": "Test cross-tenant retrieval."},
+    {"id": "LLM09", "name": "Misinformation", "summary": "Hallucination presented as fact.", "builder_focus": "Ground answers; show sources; qualify uncertainty.", "tester_focus": "Check citation fidelity."},
+    {"id": "LLM10", "name": "Unbounded Consumption", "summary": "Attackers burn compute via expensive prompts.", "builder_focus": "Rate and budget tokens per user.", "tester_focus": "Measure cost of long/deep prompts."}
+  ]
+}

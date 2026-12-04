@@ -1,0 +1,11 @@
+[package]
+name = "owsap-plugin-example"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Example OWSAP check plugin"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]

@@ -1,0 +1,23 @@
+[package]
+name = "owsap-registry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Signed plugin registry client for OWSAP"
+
+[dependencies]
+owsap-http = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+ring = { workspace = true }
+url = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+owsap-test-support = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }

@@ -1,0 +1,9 @@
+[package]
+name = "owsap-sast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SAST-lite: defensive source-pattern advisories for Rust/JS/Go (info/low, advisory only)"
+
+[dependencies]
+owsap-core = { workspace = true }

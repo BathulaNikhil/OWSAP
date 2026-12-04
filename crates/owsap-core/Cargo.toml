@@ -1,0 +1,13 @@
+[package]
+name = "owsap-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared OWSAP types: findings, severity, run context"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+time = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }

@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — CI/CD Security Risks",
+  "aligned_with": "Category IDs follow OWASP CI/CD Top 10 naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2025,
+    "source": "https://owasp.org/www-project-top-10-for-ci-cd-security-risks/",
+    "risks": [
+    {"id": "CICD01", "name": "Insufficient Credential Hygiene", "summary": "Secrets in code, images, or over-privileged CI tokens.", "builder_focus": "Vault secrets; short-lived OIDC tokens.", "tester_focus": "Grep images and logs for secrets."},
+    {"id": "CICD02", "name": "Dependency Chain Abuse", "summary": "Compromised packages or typosquatting enter the build.", "builder_focus": "Pin and verify; private mirrors; lockfiles.", "tester_focus": "Review lock diffs and install scripts."},
+    {"id": "CICD03", "name": "Improper Artifact Integrity", "summary": "Unsigned or unverified build artifacts are deployed.", "builder_focus": "Sign and attest artifacts; verify before deploy.", "tester_focus": "Check signatures and provenance."},
+    {"id": "CICD04", "name": "Insufficient Flow Control", "summary": "Pipeline stages lack gating or approval.", "builder_focus": "Gate releases; require reviews.", "tester_focus": "Trigger stages out of order."},
+    {"id": "CICD05", "name": "Insecure Secret Management", "summary": "Secrets stored in plain config or passed in logs.", "builder_focus": "Scoped, masked secret stores.", "tester_focus": "Inspect masked handling in logs."},
+    {"id": "CICD06", "name": "Insecure Configuration", "summary": "Public runners, open ports, verbose logs.", "builder_focus": "Hardened runner images; private by default.", "tester_focus": "Fingerprint runners and logs."},
+    {"id": "CICD07", "name": "Insecure SCM", "summary": "Weak branch protection and signed-commit enforcement.", "builder_focus": "Enforce reviews, signed commits, CODEOWNERS.", "tester_focus": "Push unreviewed or unsigned changes."},
+    {"id": "CICD08", "name": "Toxic Pipeline Flow", "summary": "Untrusted code runs with privileged pipeline access.", "builder_focus": "Isolate untrusted builds; split privileges.", "tester_focus": "Test fork/PR-triggered pipeline access."},
+    {"id": "CICD09", "name": "Improper Resource Control", "summary": "Runners without quotas or isolation.", "builder_focus": "Ephemeral runners; quotas and timeouts.", "tester_focus": "Measure runner lifetime and isolation."},
+    {"id": "CICD10", "name": "Inadequate Identity and Access", "summary": "Over-privileged bots and broad SSO groups.", "builder_focus": "Least-privilege bots; scoped groups.", "tester_focus": "Enumerate bot permissions."}
+  ]
+}

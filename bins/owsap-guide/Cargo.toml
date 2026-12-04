@@ -1,0 +1,19 @@
+[package]
+name = "owsap-guide"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OWSAP guide and check runner binary"
+
+[[bin]]
+name = "owsap-guide"
+path = "src/main.rs"
+
+[dependencies]
+owsap-catalog = { workspace = true }
+owsap-checks = { workspace = true }
+owsap-core = { workspace = true }
+owsap-cli-util = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }

@@ -1,0 +1,19 @@
+[package]
+name = "owsap-proxy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OWSAP local HTTP forward proxy"
+
+[[bin]]
+name = "owsap-proxy"
+path = "src/main.rs"
+
+[dependencies]
+owsap-proxy-lib = { workspace = true }
+owsap-cli-util = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+rustls = { workspace = true }
+pem = { workspace = true }

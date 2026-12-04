@@ -1,0 +1,11 @@
+/target/
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.idea/
+.vscode/
+.owsap/
+owsap-lab.sqlite
+owsap-lab.sqlite-*

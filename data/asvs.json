@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP ASVS L1/L2 requirement map",
+  "requirements": [
+    {"id": "V1.2.1", "level": "L1", "title": "Access control enforced server-side", "check_ids": ["CHK-PATH-ADMIN", "CHK-WSTG-PATH-014"]},
+    {"id": "V2.1.1", "level": "L1", "title": "Password and session controls", "check_ids": ["CHK-COOKIE-SECURE", "CHK-COOKIE-HTTPONLY", "CHK-COOKIE-SAMESITE"]},
+    {"id": "V3.1.1", "level": "L1", "title": "Session cookie flags", "check_ids": ["CHK-COOKIE-SECURE", "CHK-COOKIE-HTTPONLY", "CHK-WSTG-SESS-SECURE2"]},
+    {"id": "V5.1.1", "level": "L1", "title": "Input validation / injection defenses", "check_ids": ["CHK-BODY-SQL", "CHK-WSTG-BODY-SQL"]},
+    {"id": "V7.1.1", "level": "L1", "title": "Error handling does not leak", "check_ids": ["CHK-BODY-STACK", "CHK-WSTG-BODY-STACK", "CHK-WSTG-BODY-EXCEPTION"]},
+    {"id": "V8.1.1", "level": "L1", "title": "Data protection in transit", "check_ids": ["CHK-TLS-HTTPS", "CHK-HDR-HSTS"]},
+    {"id": "V9.1.1", "level": "L1", "title": "Communications security headers", "check_ids": ["CHK-HDR-CSP", "CHK-HDR-XFO", "CHK-HDR-XCTO"]},
+    {"id": "V10.1.1", "level": "L2", "title": "Malicious software / supply chain awareness", "check_ids": []},
+    {"id": "V12.1.1", "level": "L1", "title": "File / path exposure controls", "check_ids": ["CHK-PATH-ENV", "CHK-PATH-GIT", "CHK-WSTG-PATH-001"]},
+    {"id": "V14.1.1", "level": "L1", "title": "Build and configuration hardening", "check_ids": ["CHK-HDR-POWERED", "CHK-HDR-SERVER", "CHK-PATH-PHPINFO"]}
+  ]
+}

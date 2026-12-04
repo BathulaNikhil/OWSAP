@@ -1,0 +1,38 @@
+[package]
+name = "owsap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OWSAP unified facade CLI"
+
+[features]
+default = []
+browser = ["owsap-scan-lib/browser"]
+
+[[bin]]
+name = "owsap"
+path = "src/main.rs"
+
+[dependencies]
+owsap-core = { workspace = true }
+owsap-catalog = { workspace = true }
+owsap-report = { workspace = true }
+owsap-checks = { workspace = true }
+owsap-scan-lib = { workspace = true }
+owsap-audit-lib = { workspace = true }
+owsap-cli-util = { workspace = true }
+owsap-config = { workspace = true }
+owsap-asvs = { workspace = true }
+owsap-proxy-lib = { workspace = true }
+owsap-http = { workspace = true }
+owsap-plugin = { workspace = true }
+owsap-vulns = { workspace = true }
+owsap-registry = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+
+

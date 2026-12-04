@@ -1,0 +1,17 @@
+[package]
+name = "owsap-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OWSAP dependency audit (SCA)"
+
+[[bin]]
+name = "owsap-audit"
+path = "src/main.rs"
+
+[dependencies]
+owsap-audit-lib = { workspace = true }
+owsap-cli-util = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }

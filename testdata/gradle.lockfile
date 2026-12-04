@@ -1,0 +1,2 @@
+junit:junit:4.13.2=compileClasspath
+org.apache.commons:commons-lang3:3.12.0=compileClasspath

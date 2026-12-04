@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — IoT Application Risks",
+  "aligned_with": "Category IDs follow OWASP IoT Top 10 naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2025,
+    "source": "https://owasp.org/www-project-internet-of-things-testing-guide/",
+    "risks": [
+    {"id": "IOT01", "name": "Weak Passwords", "summary": "Default or weak device credentials.", "builder_focus": "Force unique per-device credentials; no defaults.", "tester_focus": "Try default credential lists."},
+    {"id": "IOT02", "name": "Insecure Network Services", "summary": "Unnecessary ports and cleartext protocols.", "builder_focus": "Close unused ports; encrypt transport.", "tester_focus": "Port-scan the device and its companion app."},
+    {"id": "IOT03", "name": "Insecure Ecosystem Interface", "summary": "Companion app, cloud API, or updater is weak.", "builder_focus": "Secure every interface; sign updates.", "tester_focus": "Attack the app/API/update path."},
+    {"id": "IOT04", "name": "Lack of Secure Update", "summary": "No signed, integrity-checked updates.", "builder_focus": "Signed updates with rollback protection.", "tester_focus": "Attempt unsigned or downgraded updates."},
+    {"id": "IOT05", "name": "Insecure Data Transfer and Storage", "summary": "Sensitive data in cleartext on device or in transit.", "builder_focus": "Encrypt at rest and in transit.", "tester_focus": "Capture traffic; inspect device storage."},
+    {"id": "IOT06", "name": "Lack of Device Management", "summary": "No lifecycle management, provisioning, or revocation.", "builder_focus": "Provision, inventory, and deprovision cleanly.", "tester_focus": "Check orphaned devices and stale certificates."},
+    {"id": "IOT07", "name": "Insecure Default Settings", "summary": "Ships with debug/defaults enabled.", "builder_focus": "Secure defaults with first-boot setup.", "tester_focus": "Inspect fresh-device state."},
+    {"id": "IOT08", "name": "Lack of Physical Protection", "summary": "Debug ports and data exposed physically.", "builder_focus": "Disable JTAG/UART; encrypt flash.", "tester_focus": "Probe debug interfaces."},
+    {"id": "IOT09", "name": "Insecure Firmware", "summary": "Vulnerable or unsigned firmware components.", "builder_focus": "Sign firmware; minimize components.", "tester_focus": "Extract and review firmware images."},
+    {"id": "IOT10", "name": "Lack of Security Telemetry", "summary": "No logging or alerting from devices.", "builder_focus": "Ship telemetry and alerting.", "tester_focus": "Trigger events and look for alerts."}
+  ]
+}

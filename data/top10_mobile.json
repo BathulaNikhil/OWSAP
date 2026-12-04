@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — Mobile Application Risks",
+  "aligned_with": "Category IDs follow OWASP Mobile Application Top 10 naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2024,
+    "source": "https://owasp.org/www-project-mobile-top-10/",
+    "risks": [
+    {"id": "M01", "name": "Insecure Authentication", "summary": "Weak login, session, or biometric handling.", "builder_focus": "Use platform auth APIs; rotate sessions; expire tokens.", "tester_focus": "Review auth storage and bypass paths."},
+    {"id": "M02", "name": "Insecure Storage", "summary": "Secrets and PII stored unencrypted on device.", "builder_focus": "Use keychain/keystore; encrypt at rest.", "tester_focus": "Inspect files, preferences, and backups."},
+    {"id": "M03", "name": "Insecure Communication", "summary": "Cleartext HTTP or disabled certificate checks.", "builder_focus": "TLS everywhere; pin certificates deliberately.", "tester_focus": "Proxy traffic; toggle network security config."},
+    {"id": "M04", "name": "Inadequate Privacy Controls", "summary": "Over-collection / under-protection of personal data.", "builder_focus": "Collect minimum; honor consent and deletion.", "tester_focus": "Audit analytics and third-party SDKs."},
+    {"id": "M05", "name": "Insufficient Cryptography", "summary": "Weak algorithms, homebrew crypto, hardcoded keys.", "builder_focus": "Use platform crypto; manage keys securely.", "tester_focus": "Review crypto APIs and key storage."},
+    {"id": "M06", "name": "Insecure Authorization", "summary": "Server authz must not be trusted to the client.", "builder_focus": "Authorize on the server for every object.", "tester_focus": "Tamper with IDs and roles via intercepted traffic."},
+    {"id": "M07", "name": "Insecure Mobile Services", "summary": "Exposed backends, push topics, or deep links.", "builder_focus": "Authenticate all services; validate deep links.", "tester_focus": "Fuzz deep links and service endpoints."},
+    {"id": "M08", "name": "Platform Interaction", "summary": "Intent/UI/webview misuse leaks data.", "builder_focus": "Constrain intents and webviews; export minimal surfaces.", "tester_focus": "Test exported components and webview bridges."},
+    {"id": "M09", "name": "Code Quality / Reverse Engineering", "summary": "Debug builds, weak obfuscation, sensitive logic in client.", "builder_focus": "Strip debug symbols; keep secrets off-device.", "tester_focus": "Repack, inspect resources, and trace crypto."},
+    {"id": "M10", "name": "Insecure Code / Runtime", "summary": "Unsafe rendering and untrusted input handling.", "builder_focus": "Encode output; validate all input server-side.", "tester_focus": "Inject payloads through UI and deep links."}
+  ]
+}

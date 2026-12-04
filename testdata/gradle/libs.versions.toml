@@ -1,0 +1,7 @@
+[versions]
+junit = "4.13.2"
+guava = "32.1.2-jre"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }

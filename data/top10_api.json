@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Top 10 — API Security Risks",
+  "aligned_with": "Category IDs follow OWASP API Security Top 10:2023 naming for familiarity. Descriptions here are original OWSAP summaries.",
+    "year": 2023,
+    "source": "https://owasp.org/API-Security/top10-2023/",
+    "risks": [
+    {"id": "API1", "name": "Broken Object Level Authorization", "summary": "APIs expose object identifiers without authorization checks.", "builder_focus": "Enforce authorization on every object access server-side.", "tester_focus": "Swap object IDs across accounts; verify 403s."},
+    {"id": "API2", "name": "Broken Authentication", "summary": "Authentication mechanisms are flawed or credential reset is insecure.", "builder_focus": "Use proven auth; protect reset flows; rate-limit login.", "tester_focus": "Test token lifetime, reset abuse, and weak secrets."},
+    {"id": "API3", "name": "Broken Object Property Level Authorization", "summary": "Excessive data exposure and mass assignment let clients read/write sensitive properties.", "builder_focus": "Allowlist response/request fields per operation.", "tester_focus": "Probe extra fields in responses and payloads."},
+    {"id": "API4", "name": "Unrestricted Resource Consumption", "summary": "APIs lack limits on payload size, rate, and compute.", "builder_focus": "Set size/rate limits; paginate; timeout downstream calls.", "tester_focus": "Send large/rapid requests; observe 429s."},
+    {"id": "API5", "name": "Broken Function Level Authorization", "summary": "Admin functions lack authorization checks.", "builder_focus": "Deny by default on every function.", "tester_focus": "Call admin endpoints as low-privilege users."},
+    {"id": "API6", "name": "Unrestricted Access to Sensitive Business Flows", "summary": "Business flows are callable without automation defenses.", "builder_focus": "Add step-up auth and rate limits on sensitive flows.", "tester_focus": "Automate gated flows; look for friction."},
+    {"id": "API7", "name": "Server Side Request Forgery", "summary": "Server fetches attacker-controlled URLs without validation.", "builder_focus": "Allowlist URLs; block private ranges; timeouts.", "tester_focus": "Submit internal/metadata URLs; verify blocking."},
+    {"id": "API8", "name": "Security Misconfiguration", "summary": "Verbose errors, permissive CORS, debug endpoints.", "builder_focus": "Hardened defaults; no debug in production.", "tester_focus": "Check errors, CORS, and hidden endpoints."},
+    {"id": "API9", "name": "Inventory Management Failure", "summary": "Outdated API versions and docs remain exposed.", "builder_focus": "Retire old versions; keep docs and deploys in sync.", "tester_focus": "Probe old versions and staging hosts."},
+    {"id": "API10", "name": "Unsafe Consumption of APIs", "summary": "Applications trust third-party API data without validation.", "builder_focus": "Validate and encode all consumed data.", "tester_focus": "Feed malformed payloads to consumers."}
+  ]
+}

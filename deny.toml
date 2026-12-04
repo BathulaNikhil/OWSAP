@@ -1,0 +1,36 @@
+# cargo-deny 0.22 config: advisories + licenses allowlist + source policy.
+# In cargo-deny >= 0.19 the [advisories] per-kind lint levels and the
+# [licenses] `unlicensed` key were removed (see
+# https://github.com/EmbarkStudios/cargo-deny/pull/611); advisory findings
+# fail `cargo deny check advisories` by default and unlicensed crates error.
+# Run: cargo deny check advisories / licenses / sources / all
+
+[advisories]
+ignore = []
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+    "MPL-2.0",
+    "OpenSSL",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

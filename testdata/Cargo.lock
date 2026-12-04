@@ -1,0 +1,10 @@
+# Minimal Cargo.lock sample for parser tests (not the workspace lock).
+version = 4
+
+[[package]]
+name = "serde"
+version = "1.0.0"
+
+[[package]]
+name = "tokio"
+version = "1.0.0"

@@ -1,0 +1,9 @@
+# SYNTHETIC fixture for owsap-secrets tests.
+# Every value below is fabricated and NOT a real credential.
+aws_access_key_id = "AKIAZZZEXAMPLEZZZZZZ"
+github_token_value = "ghp_A1B2C3D4E5F6G7H8I9J0KLMNOPQRSTUVWXYZ12"
+slack_token_value = "xoxb-123456789012-abcdefghij"
+jwt_value = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456"
+db_password = "hunter2-secret-value"
+service_api_key = "n7QvX2mK9pLw4zRt6yUjHd3sBe5aFgHc"
+-----BEGIN RSA PRIVATE KEY-----

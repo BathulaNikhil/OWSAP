@@ -1,0 +1,100 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/owsap-core",
+    "crates/owsap-catalog",
+    "crates/owsap-report",
+    "crates/owsap-http",
+    "crates/owsap-checks",
+    "crates/owsap-audit-lib",
+    "crates/owsap-scan-lib",
+    "crates/owsap-cli-util",
+    "crates/owsap-config",
+    "crates/owsap-test-support",
+    "crates/owsap-openapi",
+    "crates/owsap-proxy-lib",
+    "crates/owsap-asvs",
+    "crates/owsap-plugin",
+    "crates/owsap-secrets",
+    "crates/owsap-sast",
+    "crates/owsap-vulns",
+    "crates/owsap-registry",
+    "crates/owsap-bench",
+    "bins/owsap",
+    "bins/owsap-guide",
+    "bins/owsap-scan",
+    "bins/owsap-audit",
+    "bins/owsap-lab",
+    "bins/owsap-proxy",
+    "bins/owsap-console",
+    "plugins/owsap-plugin-example",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+owsap-core = { path = "crates/owsap-core" }
+owsap-catalog = { path = "crates/owsap-catalog" }
+owsap-report = { path = "crates/owsap-report" }
+owsap-http = { path = "crates/owsap-http" }
+owsap-checks = { path = "crates/owsap-checks" }
+owsap-audit-lib = { path = "crates/owsap-audit-lib" }
+owsap-scan-lib = { path = "crates/owsap-scan-lib" }
+owsap-cli-util = { path = "crates/owsap-cli-util" }
+owsap-config = { path = "crates/owsap-config" }
+owsap-test-support = { path = "crates/owsap-test-support" }
+owsap-openapi = { path = "crates/owsap-openapi" }
+owsap-proxy-lib = { path = "crates/owsap-proxy-lib" }
+owsap-asvs = { path = "crates/owsap-asvs" }
+owsap-plugin = { path = "crates/owsap-plugin" }
+owsap-secrets = { path = "crates/owsap-secrets" }
+owsap-sast = { path = "crates/owsap-sast" }
+owsap-vulns = { path = "crates/owsap-vulns" }
+owsap-registry = { path = "crates/owsap-registry" }
+ring = "0.17"
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "cookies", "gzip"] }
+thiserror = "2"
+time = { version = "0.3", features = ["serde", "formatting", "parsing", "macros"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+scraper = "0.23"
+axum = "0.8"
+tower-http = { version = "0.6", features = ["trace"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
+toml = "0.8"
+regex = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+sha2 = "0.10"
+hex = "0.4"
+libloading = "0.8"
+bytes = "1"
+futures = "0.3"
+tokio-tungstenite = "0.26"
+h2 = "0.4"
+prost = "0.13"
+http = "1"
+rcgen = { version = "0.14", features = ["pem", "x509-parser"] }
+rustls = { version = "0.23", features = ["ring", "std"] }
+tokio-rustls = "0.26"
+webpki-roots = "1"
+pem = "4"
+chromiumoxide = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+
+
+

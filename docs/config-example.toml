@@ -1,0 +1,34 @@
+# OWSAP example `owsap.toml` — copy to `owsap.toml` or `.owsap/config.toml`.
+# Run `owsap config init` to generate a starter file.
+
+allow_private = true
+fail_on = "medium"
+report_format = "text"
+concurrency = 4
+spider_limit = 25
+
+# Static cookie auth.
+[[auth_profiles]]
+id = "static-cookie"
+cookie = "session=replace-me"
+basic_user = "user"
+basic_pass = "pass"
+
+# Form-login auth: the scanner logins-in for real (harvesting the hidden
+# CSRF token), then crawls using the session cookie. On Windows, keep
+# this file out of version control — it holds a password.
+[[auth_profiles]]
+id = "full-login"
+login_url = "http://127.0.0.1:3011/lab/login"
+username = "demo"
+password = "demo"
+username_field = "username"
+password_field = "password"
+
+# Optional multi-step/MFA-style login: each step is performed in order and
+# cookies are carried forward; a successful login becomes a refreshable
+# session for mid-scan expiry.
+# [[auth_profiles.multi_steps]]
+# url = "http://127.0.0.1:3011/lab/confirm"
+
+targets = ["http://127.0.0.1:3011/"]

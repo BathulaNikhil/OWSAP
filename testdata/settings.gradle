@@ -1,0 +1,6 @@
+// Gradle settings fixture. Dependency coordinates live in build scripts.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}

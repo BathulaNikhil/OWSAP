@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "title": "OWSAP MASVS control catalog (documentation/scoring)",
+  "controls": [
+    {"id": "MASVS-STORAGE-1", "title": "Sensitive data on device is protected", "check_ids": ["CHK-COOKIE-SECURE","CHK-COOKIE-HTTPONLY","CHK-COOKIE-SAMESITE"], "evidence": "Cookies carry Secure, HttpOnly and SameSite attributes."},
+    {"id": "MASVS-STORAGE-2", "title": "Sensitive browser storage is minimized", "check_ids": ["CHK-STORAGE-LOCAL","CHK-STORAGE-SESSION","CHK-STORAGE-INDEXEDDB"], "evidence": "Browser storage APIs are absent from fetched page content."},
+    {"id": "MASVS-CRYPTO-1", "title": "Cryptography follows current best practices", "check_ids": ["CHK-TLS-HTTPS","CHK-HDR-HSTS"], "evidence": "HTTPS is preferred and HSTS is present."},
+    {"id": "MASVS-AUTH-1", "title": "Authentication and session management", "check_ids": ["CHK-COOKIE-SECURE","CHK-COOKIE-HTTPONLY","CHK-COOKIE-SAMESITE"], "evidence": "Session cookies carry Secure, HttpOnly and SameSite attributes."},
+    {"id": "MASVS-NETWORK-1", "title": "Network communication is secure", "check_ids": ["CHK-TLS-HTTPS","CHK-HDR-HSTS","CHK-CORS-ACAO"], "evidence": "HTTPS/HSTS are present and CORS is not wildcard."},
+    {"id": "MASVS-NETWORK-2", "title": "API cross-origin policy is explicit", "check_ids": ["CHK-API-CORS-REGEX","CHK-API-CORS-STAR"], "evidence": "API CORS does not use wildcard policies."},
+    {"id": "MASVS-PLATFORM-1", "title": "Platform interaction is secure", "check_ids": ["CHK-HDR-CSP","CHK-HDR-XFO","CHK-HDR-XCTO"], "evidence": "CSP, X-Frame-Options and X-Content-Type-Options are present."},
+    {"id": "MASVS-PLATFORM-2", "title": "Cross-window messaging is constrained", "check_ids": ["CHK-JS-POSTMESSAGE"], "evidence": "postMessage usage is absent or reviewed through this check."},
+    {"id": "MASVS-CODE-1", "title": "Code quality and reverse engineering resistance", "check_ids": ["CHK-BODY-JAVASTACK","CHK-BODY-PYTRACE","CHK-BODY-PHPWARN"], "evidence": "Runtime stack traces and technology disclosures are absent."},
+    {"id": "MASVS-CODE-2", "title": "Dangerous script sinks are minimized", "check_ids": ["CHK-JS-EVAL","CHK-JS-DOCUMENT-WRITE","CHK-JS-INNERHTML"], "evidence": "eval, document.write and innerHTML sinks are absent."},
+    {"id": "MASVS-RESILIENCE-1", "title": "Resiliency against runtime attacks", "check_ids": [], "evidence": "Runtime/dynamic behavior; out of scope for static/web scoring.", "note": "Runtime/dynamic behavior; out of scope for static/web scoring."}
+  ]
+}

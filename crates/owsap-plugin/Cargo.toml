@@ -1,0 +1,14 @@
+[package]
+name = "owsap-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Check plugin ABI and loader"
+
+[dependencies]
+owsap-catalog = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+libloading = { workspace = true }
+tracing = { workspace = true }

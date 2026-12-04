@@ -1,0 +1,21 @@
+[package]
+name = "owsap-scan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OWSAP DAST-lite scanner"
+
+[features]
+default = []
+browser = ["owsap-scan-lib/browser"]
+
+[[bin]]
+name = "owsap-scan"
+path = "src/main.rs"
+
+[dependencies]
+owsap-scan-lib = { workspace = true }
+owsap-cli-util = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }

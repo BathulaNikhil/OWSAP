@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0",
+  "title": "OWSAP Attack Components",
+  "purpose": "Shared language for describing application attacks — foundation before tools (OWASP 2001-style).",
+  "components": [
+    {
+      "id": "AC-01",
+      "name": "Injection",
+      "summary": "Untrusted input is interpreted as code or commands (SQL, OS, LDAP, template, etc.).",
+      "examples": ["SQL injection", "command injection", "SSTI"],
+      "related_risks": ["A05"]
+    },
+    {
+      "id": "AC-02",
+      "name": "Broken access control",
+      "summary": "Users can act outside their intended permissions (IDOR, privilege escalation, forced browsing).",
+      "examples": ["IDOR", "missing function-level auth", "path traversal"],
+      "related_risks": ["A01"]
+    },
+    {
+      "id": "AC-03",
+      "name": "Authentication abuse",
+      "summary": "Login, session, or credential flows can be bypassed, guessed, or replayed.",
+      "examples": ["credential stuffing", "session fixation", "weak MFA bypass"],
+      "related_risks": ["A07"]
+    },
+    {
+      "id": "AC-04",
+      "name": "Cross-site scripting (XSS)",
+      "summary": "Attacker-controlled script runs in a victim browser in the app’s origin.",
+      "examples": ["reflected XSS", "stored XSS", "DOM XSS"],
+      "related_risks": ["A05"]
+    },
+    {
+      "id": "AC-05",
+      "name": "Cryptographic failure",
+      "summary": "Secrets or sensitive data are exposed through weak crypto, bad key handling, or cleartext transport.",
+      "examples": ["HTTP for secrets", "hardcoded keys", "weak hashing"],
+      "related_risks": ["A04"]
+    },
+    {
+      "id": "AC-06",
+      "name": "Security misconfiguration",
+      "summary": "Defaults, verbose errors, open cloud storage, or unused features leave the surface exposed.",
+      "examples": ["directory listing", "default credentials", "overly open CORS"],
+      "related_risks": ["A02"]
+    },
+    {
+      "id": "AC-07",
+      "name": "Insecure design",
+      "summary": "The threat model or control design is missing — bugs in architecture, not only in code.",
+      "examples": ["no rate limit on money moves", "trusting client-only checks"],
+      "related_risks": ["A06"]
+    },
+    {
+      "id": "AC-08",
+      "name": "Integrity / supply-chain abuse",
+      "summary": "Unsigned updates, poisoned dependencies, or tampered CI artifacts change what runs in production.",
+      "examples": ["malicious npm package", "unsigned release", "compromised pipeline"],
+      "related_risks": ["A03", "A08"]
+    },
+    {
+      "id": "AC-09",
+      "name": "Logging and alerting gaps",
+      "summary": "Security-relevant events are missing, incomplete, or never alerted — detection fails.",
+      "examples": ["no login failure logs", "alerts never wired", "PII in logs"],
+      "related_risks": ["A09"]
+    },
+    {
+      "id": "AC-10",
+      "name": "Exception / error mishandling",
+      "summary": "Failures leak internals or leave the system in an unsafe state.",
+      "examples": ["stack traces to users", "fail-open auth", "partial transaction commit"],
+      "related_risks": ["A10"]
+    }
+  ]
+}

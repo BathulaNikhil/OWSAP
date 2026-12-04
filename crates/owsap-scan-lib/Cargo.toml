@@ -1,0 +1,29 @@
+[package]
+name = "owsap-scan-lib"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "DAST-lite orchestration for OWSAP"
+
+[features]
+default = []
+browser = ["dep:chromiumoxide"]
+
+[dependencies]
+owsap-core = { workspace = true }
+owsap-catalog = { workspace = true }
+owsap-checks = { workspace = true }
+owsap-http = { workspace = true }
+owsap-openapi = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+futures = { workspace = true }
+url = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+chromiumoxide = { workspace = true, optional = true }
+
+[dev-dependencies]
+owsap-test-support = { workspace = true }
+axum = { workspace = true }
