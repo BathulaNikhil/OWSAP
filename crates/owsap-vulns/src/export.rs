@@ -63,7 +63,8 @@ pub fn defectdojo_json(report: &RunReport) -> Value {
                 "active": true,
                 "verified": false,
                 "false_p": false,
-                "duplicate": false,
+                // No `duplicate`: the Generic Findings Import parser rejects
+                // unknown fields. Dedupe is via `unique_id_from_tool`.
                 "unique_id_from_tool": fingerprint(f),
                 "vuln_id_from_tool": f.check_id.clone().unwrap_or_default(),
                 "tags": f.top10.iter().chain(f.attack.iter()).cloned().collect::<Vec<_>>(),

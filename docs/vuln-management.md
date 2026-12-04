@@ -53,9 +53,12 @@ deterministic: exporting the same run twice yields identical files.
   References, Active, Verified, FalsePositive, Duplicate`, with RFC 4180
   quoting. The fingerprint is in `References`.
 
-These formats are generated to DefectDojo's documented field names; they
-have not been round-trip tested against a live DefectDojo instance in
-this repository. Verify the first import in a test product.
+These formats follow DefectDojo's documented field names and were
+round-trip tested against a live DefectDojo instance (v2 API): the JSON
+imports via `scan_type = "Generic Findings Import"`; all 32 sample
+findings landed, and re-importing the same file into the same test
+kept the total at 32 — `unique_id_from_tool` dedupe works. (The JSON
+must not carry a `duplicate` field; the Generic parser rejects it.)
 
 ### GitHub pull requests
 
@@ -77,8 +80,10 @@ escaping/truncation, and webhook payload delivery against a local mock HTTP
 server. Generated exports (`defectdojo.json`, `defectdojo.csv`,
 `github-comment.md`, and a persisted `report.sarif`) were also validated
 locally. Those checks do not prove a live DefectDojo import or a live GitHub
-Code Scanning upload; do that once in a test product/repository before relying
-on them in production.
+Code Scanning upload. Both have since been verified live (DefectDojo
+import + dedupe round-trip; GitHub Code Scanning SARIF ingestion) — see
+the DefectDojo section above. Re-verify against a test product/repository
+before relying on them in production.
 
 ## Webhooks
 

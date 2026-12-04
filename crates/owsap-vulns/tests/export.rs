@@ -62,6 +62,14 @@ fn defectdojo_json_is_idempotent_by_unique_id() {
     assert_eq!(items[1]["line"], 12);
     assert!(items[1].get("endpoints").is_none());
     assert!(items[1].get("cwe").is_none());
+    // The Generic Findings Import parser rejects unknown fields, so the
+    // export must only carry parser-allowlisted keys.
+    for item in items {
+        assert!(
+            item.get("duplicate").is_none(),
+            "duplicate must not be exported"
+        );
+    }
 }
 
 #[test]
